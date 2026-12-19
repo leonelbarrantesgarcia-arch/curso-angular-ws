@@ -80,6 +80,13 @@
         "staticFilePath": "dist/apps/bases/browser",
         "spa": true
       }
+    },
+    "deploy": {
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "firebase deploy --only hosting:bases"
+      }
     }
   }
 }
