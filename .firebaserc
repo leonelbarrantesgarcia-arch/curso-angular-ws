@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "curso-angular-leonel-ws"
+  },
+  "targets": {
+    "curso-angular-leonel-ws": {
+      "hosting": {
+        "bases": ["curso-bases-leonel"]
+      }
+    }
+  }
+}
