@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Navbar } from './components/shared/navbar/navbar';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterOutlet, Navbar],
   selector: 'app-root',
   templateUrl: './app.html',
-  styleUrl: './app.scss',
 })
 export class App {
-  protected title = 'bases';
+  protected readonly title = signal('Leonel Barrantes');
 }
