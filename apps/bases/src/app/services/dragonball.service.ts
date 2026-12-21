@@ -9,10 +9,10 @@ const loadFromLocalStorage = (): Character[] => {
 
 @Injectable({ providedIn: 'root' })
 export class DragonballService {
-  characters = signal<Character[]>(loadFromLocalStorage());
+  readonly characters = signal<Character[]>(loadFromLocalStorage());
 
-  saveToLocalStorage = effect(() => {
-    localStorage.setItem('character', JSON.stringify(this.characters()));
+  readonly saveToLocalStorage = effect(() => {
+    localStorage.setItem('characters', JSON.stringify(this.characters()));
   });
 
   addCharacter(character: Character) {

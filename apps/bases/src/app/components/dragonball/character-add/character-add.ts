@@ -6,10 +6,10 @@ import { Character } from '../../../interfaces/character.interface';
   templateUrl: './character-add.html',
 })
 export class CharacterAdd {
-  name = signal('');
-  power = signal(0);
+  readonly name = signal('');
+  readonly power = signal(0);
 
-  newCharacter = output<Character>();
+  readonly newCharacter = output<Character>();
 
   addCharacter() {
     if (!this.name() || !this.power() || this.power() <= 0) {
@@ -21,7 +21,6 @@ export class CharacterAdd {
       power: this.power(),
     };
 
-    //this.characters.update((list) => [...list, newCharacter]);
     this.newCharacter.emit(newCharacter);
     this.resetFiels();
   }

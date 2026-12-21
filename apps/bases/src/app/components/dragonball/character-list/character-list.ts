@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import type { Character } from '../../../interfaces/character.interface';
 
 @Component({
@@ -6,6 +6,10 @@ import type { Character } from '../../../interfaces/character.interface';
   templateUrl: './character-list.html',
 })
 export class CharacterList {
-  characters = input.required<Character[]>();
-  listName = input.required<string>();
+  readonly characters = input.required<Character[]>();
+  readonly listName = input.required<string>();
+
+  readonly strongCharacters = computed(() =>
+    this.characters().filter((character) => character.power > 500),
+  );
 }

@@ -9,5 +9,5 @@ import { DragonballService } from '../../services/dragonball.service';
   imports: [CharacterList, CharacterAdd],
 })
 export class DragonballSuperPageComponent {
-  public dragonballService = inject(DragonballService);
+  readonly dragonballService = inject(DragonballService);
 }
