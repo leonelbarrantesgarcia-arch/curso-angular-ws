@@ -5,14 +5,17 @@ Monorepo con [Nx](https://nx.dev) para las aplicaciones del curso de Angular.
 ## Estructura
 
 - `apps/` → aplicaciones. Cada app es solo el cascarón: configuración y rutas.
-- `libs/` → el código de cada funcionalidad, organizado en librerías que pueden compartir varias apps.
+- `libs/<app>/frontend/` → el código de cada app:
+  - `dashboard` (o `landing`) → páginas, rutas y servicios.
+  - `shared` → lo que puede usar más de un componente. No depende de ninguna otra librería.
+- `libs/<app>/backend/` → código de servidor, si la app lo necesita.
 - Raíz del workspace → configuración global (Nx, TypeScript, ESLint, Prettier).
 
 ## Aplicaciones
 
-| App     | Descripción                                                 | Estado             |
-| ------- | ----------------------------------------------------------- | ------------------ |
-| `bases` | Bases de Angular: componentes, signals, rutas y servicios   | Creada, sin código |
+| App     | Descripción                                               | Estado   |
+| ------- | --------------------------------------------------------- | -------- |
+| `bases` | Bases de Angular: componentes, signals, rutas y servicios | Completa |
 
 ## Configuración
 

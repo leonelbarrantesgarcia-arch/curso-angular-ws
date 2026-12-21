@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
-import type { Character } from '../../../interfaces/character.interface';
+import type { Character } from '../../interfaces/character.interface';
 
 @Component({
-  selector: 'dragonball-character-list',
+  selector: 'app-character-list',
   templateUrl: './character-list.html',
 })
 export class CharacterList {

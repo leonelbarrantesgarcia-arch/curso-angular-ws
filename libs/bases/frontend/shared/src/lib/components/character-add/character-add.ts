@@ -1,8 +1,8 @@
 import { Component, output, signal } from '@angular/core';
-import { Character } from '../../../interfaces/character.interface';
+import { Character } from '../../interfaces/character.interface';
 
 @Component({
-  selector: 'dragonball-character-add',
+  selector: 'app-character-add',
   templateUrl: './character-add.html',
 })
 export class CharacterAdd {
