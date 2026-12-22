@@ -10,18 +10,4 @@ export class HeroPageComponent {
   readonly heroDescription = computed(() => `${this.name()} - ${this.age()}`);
 
   readonly capitalizedName = computed(() => this.name().toUpperCase());
-
-  changeHero() {
-    this.name.set('Spider man');
-    this.age.set(22);
-  }
-
-  changeAge() {
-    this.age.set(60);
-  }
-
-  resetForm() {
-    this.name.set('Iron man');
-    this.age.set(45);
-  }
 }

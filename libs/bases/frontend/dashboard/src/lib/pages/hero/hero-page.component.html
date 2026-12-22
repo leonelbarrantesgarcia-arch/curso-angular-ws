@@ -14,10 +14,10 @@
   <dd>{{ capitalizedName() }}</dd>
 </dl>
 
-<button (click)="changeHero()" class="btn btn-primary mx-2">
+<button (click)="name.set('Spider man'); age.set(22)" class="btn btn-primary mx-2">
   Cambiar nombre
 </button>
 
-<button (click)="changeAge()" class="btn btn-primary">Cambiar edad</button>
+<button (click)="age.set(60)" class="btn btn-primary">Cambiar edad</button>
 
-<button (click)="resetForm()" class="btn btn-primary mx-2">Reset</button>
+<button (click)="name.set('Iron man'); age.set(45)" class="btn btn-primary mx-2">Reset</button>
