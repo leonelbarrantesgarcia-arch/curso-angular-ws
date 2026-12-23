@@ -6,16 +6,16 @@ import { Character } from '../../interfaces/character.interface';
   templateUrl: './character-add.html',
 })
 export class CharacterAdd {
-  readonly nextId = input.required<number>();
+  readonly characters = input.required<Character[]>();
   readonly newCharacter = output<Character>();
 
-  readonly name = signal('');
-  readonly power = signal(0);
-
-  readonly isValid = computed(() => !!(this.name() && this.power() > 0));
-  readonly character = computed<Character>(() => ({
-    id: this.nextId(),
-    name: this.name(),
-    power: this.power(),
+  readonly character = computed(() => ({
+    id: this.characters().length + 1,
+    name: signal(''),
+    power: signal(0),
   }));
+
+  readonly isValid = computed(
+    () => !!(this.character().name() && this.character().power() > 0),
+  );
 }

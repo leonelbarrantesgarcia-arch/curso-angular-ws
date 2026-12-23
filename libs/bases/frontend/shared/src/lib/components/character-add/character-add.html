@@ -1,15 +1,15 @@
-<h3>Agregar: {{ name() }} </h3>
+<h3>Agregar: {{ character().name() }} </h3>
 
-<input type="text" class="form-control" placeholder="Nombre" [value]="name()" (input)="name.set(txtName.value)"
-  #txtName>
+<input type="text" class="form-control" placeholder="Nombre" [value]="character().name()"
+  (input)="character().name.set(txtName.value)" #txtName>
 
-<input type="number" class="form-control  mt-2" placeholder="Poder" [value]="power()"
-  (input)="power.set(+txtPower.value)" #txtPower>
+<input type="number" class="form-control  mt-2" placeholder="Poder" [value]="character().power()"
+  (input)="character().power.set(+txtPower.value)" #txtPower>
 
 <button
   class="mt-2 btn btn-primary"
   [disabled]="!isValid()"
-  (click)="newCharacter.emit(character()); name.set(''); power.set(0)"
+  (click)="newCharacter.emit({ id: character().id, name: character().name(), power: character().power() })"
 >
   Agregar
 </button>
