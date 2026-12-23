@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, model, signal } from '@angular/core';
 import { Character } from '../../interfaces/character.interface';
 
 @Component({
@@ -6,8 +6,7 @@ import { Character } from '../../interfaces/character.interface';
   templateUrl: './character-add.html',
 })
 export class CharacterAdd {
-  readonly characters = input.required<Character[]>();
-  readonly newCharacter = output<Character>();
+  readonly characters = model.required<Character[]>();
 
   readonly character = computed(() => ({
     id: this.characters().length + 1,

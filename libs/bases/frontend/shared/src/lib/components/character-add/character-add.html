@@ -9,7 +9,7 @@
 <button
   class="mt-2 btn btn-primary"
   [disabled]="!isValid()"
-  (click)="newCharacter.emit({ id: character().id, name: character().name(), power: character().power() })"
+  (click)="characters.set([...characters(), { id: character().id, name: character().name(), power: character().power() }])"
 >
   Agregar
 </button>

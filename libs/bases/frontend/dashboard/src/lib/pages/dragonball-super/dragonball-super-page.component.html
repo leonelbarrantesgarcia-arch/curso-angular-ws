@@ -4,10 +4,7 @@
 <section class="row">
 
   <div class="col-12 col-sm-6">
-    <app-character-add
-      [characters]="dragonballService.characters()"
-      (newCharacter)="dragonballService.addCharacter($event)"
-    />
+    <app-character-add [(characters)]="dragonballService.characters" />
   </div>
 
   <div class="col-12 col-sm-6">

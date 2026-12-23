@@ -14,8 +14,4 @@ export class DragonballService {
   readonly saveToLocalStorage = effect(() => {
     localStorage.setItem('characters', JSON.stringify(this.characters()));
   });
-
-  addCharacter(character: Character) {
-    this.characters.update((list) => [...list, character]);
-  }
 }
