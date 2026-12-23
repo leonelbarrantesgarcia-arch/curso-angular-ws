@@ -6,4 +6,10 @@
 <input type="number" class="form-control  mt-2" placeholder="Poder" [value]="power()"
   (input)="power.set(+txtPower.value)" #txtPower>
 
-<button (click)="addCharacter()" class="mt-2 btn btn-primary">Agregar</button>
+<button
+  class="mt-2 btn btn-primary"
+  [disabled]="!isValid()"
+  (click)="newCharacter.emit(character()); name.set(''); power.set(0)"
+>
+  Agregar
+</button>

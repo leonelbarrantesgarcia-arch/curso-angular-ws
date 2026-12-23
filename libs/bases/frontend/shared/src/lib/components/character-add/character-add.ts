@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { Character } from '../../interfaces/character.interface';
 
 @Component({
@@ -6,27 +6,16 @@ import { Character } from '../../interfaces/character.interface';
   templateUrl: './character-add.html',
 })
 export class CharacterAdd {
+  readonly nextId = input.required<number>();
+  readonly newCharacter = output<Character>();
+
   readonly name = signal('');
   readonly power = signal(0);
 
-  readonly newCharacter = output<Character>();
-
-  addCharacter() {
-    if (!this.name() || !this.power() || this.power() <= 0) {
-      return;
-    }
-    const newCharacter: Character = {
-      id: Math.floor(Math.random() * 1000),
-      name: this.name(),
-      power: this.power(),
-    };
-
-    this.newCharacter.emit(newCharacter);
-    this.resetFiels();
-  }
-
-  resetFiels() {
-    this.name.set('');
-    this.power.set(0);
-  }
+  readonly isValid = computed(() => !!(this.name() && this.power() > 0));
+  readonly character = computed<Character>(() => ({
+    id: this.nextId(),
+    name: this.name(),
+    power: this.power(),
+  }));
 }
