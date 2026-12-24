@@ -1,14 +1,12 @@
 <h1>DragonBall Page</h1>
-<hr>
+<hr />
 
 <section class="row">
-
   <div class="col-12 col-sm-6">
-    <app-character-add [(characters)]="dragonballService.characters" />
+    <app-character-add />
   </div>
 
   <div class="col-12 col-sm-6">
-    <app-character-list listName="Listado de personajes" [characters]="dragonballService.characters()" />
+    <app-character-list listName="Listado de personajes" />
   </div>
-
 </section>

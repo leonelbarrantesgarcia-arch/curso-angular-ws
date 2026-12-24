@@ -1,18 +1,23 @@
-import { Component, computed, model, signal } from '@angular/core';
-import { Character } from '../../interfaces/character.interface';
+import { Component, computed, inject, signal } from '@angular/core';
+import { DragonballService } from '../../services/dragonball.service';
 
 @Component({
   selector: 'app-character-add',
   templateUrl: './character-add.html',
 })
 export class CharacterAdd {
-  readonly characters = model.required<Character[]>();
+  readonly dragonballService = inject(DragonballService);
 
-  readonly character = computed(() => ({
-    id: this.characters().length + 1,
-    name: signal(''),
-    power: signal(0),
-  }));
+  readonly resetCharacter = signal(true);
+
+  readonly character = computed(() => {
+    void this.resetCharacter();
+    return {
+      id: Math.random() * 100000,
+      name: signal(''),
+      power: signal(0),
+    };
+  });
 
   readonly isValid = computed(
     () => !!(this.character().name() && this.character().power() > 0),
