@@ -1,34 +1,57 @@
 <h1>DragonBall Page</h1>
-<hr>
+<hr />
 
 <section class="row">
-
   <div class="col-12 col-sm-6">
-    <h3>Agregar: {{ name() }} </h3>
+    <h3>Agregar: {{ character().name() }}</h3>
 
-    <input type="text" class="form-control" placeholder="Nombre" [value]="name()" (input)="name.set(txtName.value)"
-      #txtName>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre"
+      [value]="character().name()"
+      (input)="character().name.set(txtName.value)"
+      #txtName
+    />
 
-    <input type="number" class="form-control  mt-2" placeholder="Poder" [value]="power()"
-      (input)="power.set(+txtPower.value)" #txtPower>
+    <input
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder"
+      [value]="character().power()"
+      (input)="character().power.set(+txtPower.value)"
+      #txtPower
+    />
 
-    <button (click)="addCharacter()" class="mt-2 btn btn-primary">Agregar</button>
+    <button
+      class="mt-2 btn btn-primary"
+      [disabled]="!isValid()"
+      (click)="characters.set([...characters(), { id: character().id, name: character().name(), power: character().power() }]); resetCharacter.set(!resetCharacter())"
+    >
+      Agregar
+    </button>
   </div>
 
   <div class="col-12 col-sm-6">
     <h3>Listado fuertes</h3>
     <ul>
-      @for (character of strongCharacters(); track character.id; let idx = $index) {
-      <li>
-        <span>{{ idx + 1}} - {{ character.name}}</span>
-        <strong [class.text-danger]="character.power > 9000" [class.text-primary]="character.power < 9000"> ({{
-          character.power}})</strong>
-      </li>
+      @for (
+        character of strongCharacters();
+        track character.id;
+        let idx = $index
+      ) {
+        <li>
+          <span>{{ idx + 1 }} - {{ character.name }}</span>
+          <strong
+            [class.text-danger]="character.power > 9000"
+            [class.text-primary]="character.power < 9000"
+          >
+            ({{ character.power }})</strong
+          >
+        </li>
       } @empty {
-      <li><strong>Aqui no hay nadie</strong></li>
+        <li><strong>Aqui no hay nadie</strong></li>
       }
-
     </ul>
   </div>
-
 </section>
