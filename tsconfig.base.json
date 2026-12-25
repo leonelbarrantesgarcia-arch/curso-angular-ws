@@ -14,7 +14,10 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "strict": false,
-    "paths": {}
+    "paths": {
+      "@bases/shared": ["./libs/bases/frontend/shared/src/index.ts"],
+      "@bases/dashboard": ["./libs/bases/frontend/dashboard/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }
