@@ -1,11 +1,11 @@
-<h1>{{ name() }}</h1>
+<h1>{{ hero().name() }}</h1>
 
 <dl>
   <dt>Nombre:</dt>
-  <dd>{{ name() }}</dd>
+  <dd>{{ hero().name() }}</dd>
 
   <dt>Edad:</dt>
-  <dd>{{ age() }}</dd>
+  <dd>{{ hero().age() }}</dd>
 
   <dt>Método:</dt>
   <dd>{{ heroDescription() }}</dd>
@@ -14,10 +14,17 @@
   <dd>{{ capitalizedName() }}</dd>
 </dl>
 
-<button (click)="name.set('Spider man'); age.set(22)" class="btn btn-primary mx-2">
+<button
+  (click)="hero().name.set('Spider man'); hero().age.set(22)"
+  class="btn btn-primary mx-2"
+>
   Cambiar nombre
 </button>
 
-<button (click)="age.set(60)" class="btn btn-primary">Cambiar edad</button>
+<button (click)="hero().age.set(60)" class="btn btn-primary">
+  Cambiar edad
+</button>
 
-<button (click)="name.set('Iron man'); age.set(45)" class="btn btn-primary mx-2">Reset</button>
+<button (click)="resetHero.set(!resetHero())" class="btn btn-primary mx-2">
+  Reset
+</button>

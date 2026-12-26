@@ -4,10 +4,19 @@ import { Component, computed, signal } from '@angular/core';
   templateUrl: './hero-page.component.html',
 })
 export class HeroPageComponent {
-  readonly name = signal('Iron man');
-  readonly age = signal(45);
+  readonly resetHero = signal(true);
 
-  readonly heroDescription = computed(() => `${this.name()} - ${this.age()}`);
+  readonly hero = computed(() => {
+    void this.resetHero();
+    return {
+      name: signal('Iron man'),
+      age: signal(45),
+    };
+  });
 
-  readonly capitalizedName = computed(() => this.name().toUpperCase());
+  readonly heroDescription = computed(
+    () => `${this.hero().name()} - ${this.hero().age()}`,
+  );
+
+  readonly capitalizedName = computed(() => this.hero().name().toUpperCase());
 }
