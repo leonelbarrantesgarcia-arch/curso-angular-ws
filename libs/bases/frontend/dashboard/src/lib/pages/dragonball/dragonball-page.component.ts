@@ -7,14 +7,11 @@ import { Character } from '@bases/shared';
 export class DragonballPageComponent {
   readonly resetCharacter = signal(true);
 
-  readonly character = computed(() => {
-    void this.resetCharacter();
-    return {
-      id: Math.random() * 100000,
-      name: signal(''),
-      power: signal(0),
-    };
-  });
+  readonly character = computed(() => ({
+    id: Math.random() * 100000,
+    name: signal(''),
+    power: signal(0),
+  }));
 
   readonly characters = signal<Character[]>([
     { id: 1, name: 'Goku', power: 9001 },

@@ -12,6 +12,7 @@ export class DragonballService {
   readonly characters = signal<Character[]>(loadFromLocalStorage());
 
   readonly saveToLocalStorage = effect(() => {
+    console.log('entra al effect');
     localStorage.setItem('characters', JSON.stringify(this.characters()));
   });
 
