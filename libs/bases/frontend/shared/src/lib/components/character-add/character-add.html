@@ -21,7 +21,7 @@
 <button
   class="mt-2 btn btn-primary"
   [disabled]="!isValid()"
-  (click)="dragonballService.addCharacter({ id: character().id, name: character().name(), power: character().power() }); resetCharacter.set(!resetCharacter())"
+  (click)="dragonballService.addCharacter({ id: character().id, name: character().name(), power: character().power() }); dragonballStore.reset()"
 >
   Agregar
 </button>

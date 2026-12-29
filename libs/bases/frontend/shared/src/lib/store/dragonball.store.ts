@@ -7,27 +7,36 @@ import {
   withState,
 } from '@ngrx/signals';
 import { Character } from '../interfaces/character.interface';
-import { computed } from '@angular/core';
+import { computed, signal } from '@angular/core';
 
 interface dragonballStoreState {
+  resetCharacter: boolean;
   characters: Character[];
 }
 
 export const dragonballStore = signalStore(
   { providedIn: 'root' },
   withState<dragonballStoreState>({
+    resetCharacter: true,
     characters: [],
   }),
   withComputed((store) => ({
     longitudDeLaLista: computed(() => store.characters().length),
+    createCharacter: computed(() => {
+      void store.resetCharacter();
+      return {
+        id: Math.random() * 100000,
+        name: signal(''),
+        power: signal(0),
+      };
+    }),
   })),
-  withMethods(() => ({
+  withMethods((store) => ({
     loadFromLocalStorage: (): Character[] => {
       const characters = localStorage.getItem('characters');
       return characters ? JSON.parse(characters) : [];
     },
-    //add: () => ({
-    //}),
+    reset: () => patchState(store, { resetCharacter: !store.resetCharacter() }),
   })),
   withHooks({
     onInit(store) {
