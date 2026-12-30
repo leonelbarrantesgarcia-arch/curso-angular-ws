@@ -1,17 +1,17 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { DragonballService } from '../../services/dragonball.service';
+import { dragonballStore } from '../../store/dragonball.store';
 
 @Component({
   selector: 'app-character-list',
   templateUrl: './character-list.html',
 })
 export class CharacterList {
-  readonly dragonballService = inject(DragonballService);
+  readonly dragonballStore = inject(dragonballStore);
 
   readonly listName = input.required<string>();
 
   readonly strongCharacters = computed(() =>
-    this.dragonballService
+    this.dragonballStore
       .characters()
       .filter((character) => character.power > 500),
   );

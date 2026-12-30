@@ -1,11 +1,11 @@
-<h3>Agregar: {{ character().name() }}</h3>
+<h3>Agregar: {{ character().name }}</h3>
 
 <input
   type="text"
   class="form-control"
   placeholder="Nombre"
-  [value]="character().name()"
-  (input)="character().name.set(txtName.value)"
+  [value]="character().name"
+  (input)="dragonballStore.setName(txtName.value)"
   #txtName
 />
 
@@ -13,15 +13,15 @@
   type="number"
   class="form-control mt-2"
   placeholder="Poder"
-  [value]="character().power()"
-  (input)="character().power.set(+txtPower.value)"
+  [value]="character().power"
+  (input)="dragonballStore.setPower(+txtPower.value)"
   #txtPower
 />
 
 <button
   class="mt-2 btn btn-primary"
-  [disabled]="!isValid()"
-  (click)="dragonballService.addCharacter({ id: character().id, name: character().name(), power: character().power() }); dragonballStore.reset()"
+  [disabled]="!Valid()"
+  (click)="dragonballStore.addCharacter(character()); dragonballStore.reset()"
 >
   Agregar
 </button>
