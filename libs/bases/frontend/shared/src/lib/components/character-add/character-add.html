@@ -20,7 +20,7 @@
 
 <button
   class="mt-2 btn btn-primary"
-  [disabled]="!Valid()"
+  [disabled]="!isValid()"
   (click)="dragonballStore.addCharacter(character()); dragonballStore.reset()"
 >
   Agregar

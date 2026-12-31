@@ -10,5 +10,5 @@ export class CharacterAdd {
 
   readonly character = this.dragonballStore.character;
 
-  readonly Valid = this.dragonballStore.isValid;
+  readonly isValid = this.dragonballStore.isValid;
 }

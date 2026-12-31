@@ -1,4 +1,5 @@
 <h3>{{ listName() }}</h3>
+<p>Total de personajes: {{ dragonballStore.longitudDeLaLista() }}</p>
 <ul>
   @for (character of strongCharacters(); track character.id; let idx = $index) {
   <li>

@@ -49,7 +49,6 @@ export const dragonballStore = signalStore(
   })),
   withHooks({
     onInit(store) {
-      console.log('se inicializo');
       patchState(store, { characters: store.loadFromLocalStorage() });
     },
   }),
