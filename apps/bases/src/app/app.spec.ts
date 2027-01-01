@@ -1,20 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
-import { NxWelcome } from './nx-welcome';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App, NxWelcome],
+      imports: [App],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
-  it('should render title', async () => {
+  it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome bases',
-    );
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should load the dashboard with the counter page', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const content = harness.routeNativeElement?.textContent;
+    expect(content).toContain('Dragonball super');
+    expect(content).toContain('Counter: 10');
   });
 });
