@@ -3,14 +3,14 @@
 
 <section class="row">
   <div class="col-12 col-sm-6">
-    <h3>Agregar: {{ character().name() }}</h3>
+    <h3>Agregar: {{ character().name }}</h3>
 
     <input
       type="text"
       class="form-control"
       placeholder="Nombre"
-      [value]="character().name()"
-      (input)="character().name.set(txtName.value)"
+      [value]="character().name"
+      (input)="dragonballStore.setName(txtName.value)"
       #txtName
     />
 
@@ -18,15 +18,17 @@
       type="number"
       class="form-control mt-2"
       placeholder="Poder"
-      [value]="character().power()"
-      (input)="character().power.set(+txtPower.value)"
+      [value]="character().power"
+      (input)="dragonballStore.setPower(+txtPower.value)"
       #txtPower
     />
 
     <button
       class="mt-2 btn btn-primary"
       [disabled]="!isValid()"
-      (click)="characters.set([...characters(), { id: character().id, name: character().name(), power: character().power() }]); resetCharacter.set(!resetCharacter())"
+      (click)="
+        dragonballStore.addPageCharacter(character()); dragonballStore.reset()
+      "
     >
       Agregar
     </button>
@@ -43,7 +45,7 @@
         <li>
           <span>{{ idx + 1 }} - {{ character.name }}</span>
           <strong
-            [class.text-danger]="character.power > 9000"
+            [class.text-danger]="character.power >= 9000"
             [class.text-primary]="character.power < 9000"
           >
             ({{ character.power }})</strong

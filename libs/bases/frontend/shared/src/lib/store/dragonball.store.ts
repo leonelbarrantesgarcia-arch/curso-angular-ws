@@ -11,6 +11,7 @@ import { computed } from '@angular/core';
 
 interface dragonballStoreState {
   characters: Character[];
+  pageCharacters: Character[];
   character: Character;
 }
 
@@ -18,6 +19,7 @@ export const dragonballStore = signalStore(
   { providedIn: 'root' },
   withState<dragonballStoreState>({
     characters: [],
+    pageCharacters: [{ id: 1, name: 'Goku', power: 9001 }],
     character: { id: 0, name: '', power: 0 },
   }),
   withComputed((store) => ({
@@ -37,6 +39,13 @@ export const dragonballStore = signalStore(
       patchState(store, { character: { ...store.character(), power } }),
     reset: () =>
       patchState(store, { character: { id: 0, name: '', power: 0 } }),
+    addPageCharacter: (character: Character) =>
+      patchState(store, {
+        pageCharacters: [
+          ...store.pageCharacters(),
+          { ...character, id: Math.random() * 100000 },
+        ],
+      }),
     addCharacter: (character: Character) => {
       patchState(store, {
         characters: [
